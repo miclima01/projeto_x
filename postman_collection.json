@@ -1,0 +1,258 @@
+{
+  "info": {
+    "name": "Pague Zap API",
+    "description": "Coleção completa de endpoints do Pague Zap",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "access_token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{base_url}}/api/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"usuario@exemplo.com\",\n  \"password\": \"senha123\",\n  \"name\": \"João Silva\",\n  \"companyName\": \"Minha Empresa\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{base_url}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"usuario@exemplo.com\",\n  \"password\": \"senha123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Me",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}],
+            "url": "{{base_url}}/api/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Settings",
+      "item": [
+        {
+          "name": "Get Settings",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}],
+            "url": "{{base_url}}/api/settings"
+          }
+        },
+        {
+          "name": "Update Settings",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{access_token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "url": "{{base_url}}/api/settings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"whatsapp\": {\n    \"phoneId\": \"seu-phone-id\",\n    \"wabaId\": \"seu-waba-id\",\n    \"token\": \"seu-token\"\n  },\n  \"mercadoPago\": {\n    \"accessToken\": \"seu-access-token\",\n    \"publicKey\": \"sua-public-key\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Test WhatsApp",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}],
+            "url": "{{base_url}}/api/settings/test-whatsapp"
+          }
+        },
+        {
+          "name": "Test Mercado Pago",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}],
+            "url": "{{base_url}}/api/settings/test-mercadopago"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "List Customers",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}],
+            "url": "{{base_url}}/api/customers?page=1&limit=20"
+          }
+        },
+        {
+          "name": "Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{access_token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "url": "{{base_url}}/api/customers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Maria Souza\",\n  \"phone\": \"11999999999\",\n  \"email\": \"maria@exemplo.com\",\n  \"cpf\": \"12345678901\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "List Products",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}],
+            "url": "{{base_url}}/api/products?page=1&limit=20"
+          }
+        },
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{access_token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "url": "{{base_url}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Plano Premium\",\n  \"description\": \"Acesso completo por 30 dias\",\n  \"price\": 149.90,\n  \"imageUrl\": \"https://exemplo.com/imagem.jpg\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Templates",
+      "item": [
+        {
+          "name": "List Templates",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}],
+            "url": "{{base_url}}/api/templates"
+          }
+        },
+        {
+          "name": "Get Variables",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}],
+            "url": "{{base_url}}/api/templates/variables"
+          }
+        },
+        {
+          "name": "Create Template",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{access_token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "url": "{{base_url}}/api/templates",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Cobrança Padrão\",\n  \"templateName\": \"cobranca_padrao\",\n  \"headerImageUrl\": \"https://exemplo.com/logo.jpg\",\n  \"bodyText\": \"Olá {{name}},\\n\\nSua cobrança de {{product_name}} foi gerada!\\n\\n💰 Valor: {{product_price}}\\n\\nPague usando PIX ou Link abaixo.\",\n  \"footerText\": \"Pague Zap\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Charges",
+      "item": [
+        {
+          "name": "List Charges",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}],
+            "url": "{{base_url}}/api/charges?page=1&limit=20"
+          }
+        },
+        {
+          "name": "Create Immediate Charge",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{access_token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "url": "{{base_url}}/api/charges",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": \"uuid-do-cliente\",\n  \"productId\": \"uuid-do-produto\",\n  \"messageTemplateId\": \"uuid-do-template\",\n  \"paymentMethod\": \"both\",\n  \"chargeType\": \"immediate\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Create Scheduled Charge",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{access_token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "url": "{{base_url}}/api/charges",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": \"uuid-do-cliente\",\n  \"productId\": \"uuid-do-produto\",\n  \"messageTemplateId\": \"uuid-do-template\",\n  \"paymentMethod\": \"both\",\n  \"chargeType\": \"scheduled\",\n  \"scheduledDate\": \"2024-04-20T10:00:00Z\",\n  \"isRecurring\": true,\n  \"recurringDay\": 20,\n  \"recurringTime\": \"10:00\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Get Summary",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}],
+            "url": "{{base_url}}/api/dashboard/summary"
+          }
+        },
+        {
+          "name": "Get Revenue Chart",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}],
+            "url": "{{base_url}}/api/dashboard/revenue-chart"
+          }
+        }
+      ]
+    }
+  ]
+}
